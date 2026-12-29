@@ -1,0 +1,1 @@
+const END=Date.UTC(2028,0,1);self.addEventListener("install",()=>self.skipWaiting()),self.addEventListener("activate",e=>e.waitUntil(self.clients.claim())),self.addEventListener("fetch",e=>{"navigate"===e.request.mode&&"GET"===e.request.method&&(Date.now()>END?e.waitUntil(self.registration.unregister()):e.respondWith(fetch(e.request.url,{cache:"reload",redirect:"manual"})))});
