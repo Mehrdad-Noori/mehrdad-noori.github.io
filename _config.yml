@@ -8,7 +8,7 @@ middle_name:
 last_name: Noori
 email: me.noori.1994@gmail.com
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  Mehrdad Noori.
+  Mehrdad Noori is an AI researcher with a PhD from ÉTS Montreal, working on generative AI, vision-language models, agentic systems, and 2D/3D computer vision.
 footer_text:
 keywords: Mehrdad Noori, deep learning, computer vision, machine learning, vision language models # add your own keywords or leave empty
 lang: en, fr # the language of your site (for example: en, fr, cn, ru, etc.)
@@ -59,9 +59,9 @@ max_width: 930px
 # -----------------------------------------------------------------------------
 # Display links to the page with a preview object on social media.
 # see https://schema.org/docs/faq.html for more information
-serve_og_meta: false # Include Open Graph meta tags in the HTML head
+serve_og_meta: true # Include Open Graph meta tags in the HTML head
 serve_schema_org: false # Include Schema.org in the HTML head
-og_image: # The site-wide (default for all links) Open Graph preview image
+og_image: https://mehrdad-noori.github.io/assets/img/mehrdad.jpg # The site-wide (default for all links) Open Graph preview image
 
 # -----------------------------------------------------------------------------
 # Social integration
@@ -255,6 +255,10 @@ defaults:
       path: "assets"
     values:
       sitemap: true
+  - scope:
+      path: "google*.html" # Google Search Console verification file
+    values:
+      sitemap: false
 
 sass:
   style: compressed

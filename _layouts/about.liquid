@@ -50,6 +50,7 @@ layout: default
             {% assign profile_image_class = 'img-fluid z-depth-1
       rounded' %}
           {% endif %}
+          {% capture profile_image_alt %}{{ site.first_name }} {{ site.last_name }}{% endcapture %}
           {% capture sizes %}(min-width: {{site.max_width}}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px)
       30vw, 95vw"{% endcapture %}
           {%
@@ -57,8 +58,7 @@ layout: default
             loading="eager"
             path=profile_image_path
             class=profile_image_class
-            alt=page.profile.image
-            cache_bust=true
+            alt=profile_image_alt
             max-width="230px"
           %}
         {% endif %}

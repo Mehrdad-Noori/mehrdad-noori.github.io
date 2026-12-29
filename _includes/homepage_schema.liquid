@@ -1,0 +1,56 @@
+{% comment %} Tells search engines whose homepage this is and which photo to show (home page only) {% endcomment %}
+{% assign photo_url = page.profile.image | prepend: '/assets/img/' | prepend: site.url %}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "{{ site.url }}/#website",
+        "url": "{{ site.url }}/",
+        "name": "{{ site.first_name }} {{ site.last_name }}",
+        "alternateName": "{{ site.url | remove: 'https://' }}"
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": "{{ site.url }}/#page",
+        "url": "{{ site.url }}/",
+        "name": "{{ site.first_name }} {{ site.last_name }}",
+        "isPartOf": { "@id": "{{ site.url }}/#website" },
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": "{{ photo_url }}",
+          "caption": "{{ site.first_name }} {{ site.last_name }}"
+        },
+        "mainEntity": {
+          "@type": "Person",
+          "@id": "{{ site.url }}/#person",
+          "name": "{{ site.first_name }} {{ site.last_name }}",
+          "url": "{{ site.url }}/",
+          "image": "{{ photo_url }}",
+          "description": {{ site.description | strip | jsonify }},
+          "alumniOf": {
+            "@type": "CollegeOrUniversity",
+            "name": "ÉTS Montreal",
+            "url": "https://www.etsmtl.ca/"
+          },
+          "knowsAbout": [
+            "Generative AI",
+            "Agentic systems",
+            "Coding LLMs",
+            "Vision-language models",
+            "Diffusion models",
+            "Multimodal foundation models",
+            "Computer vision"
+          ],
+          "sameAs": [
+            "https://scholar.google.com/citations?user=01l47WEAAAAJ",
+            "https://github.com/{{ site.github_username }}",
+            "https://www.linkedin.com/in/{{ site.linkedin_username }}",
+            "https://twitter.com/{{ site.x_username }}"
+          ]
+        }
+      }
+    ]
+  }
+</script>
