@@ -178,7 +178,7 @@ layout: default
     <!-- Social -->
     {% if page.social %}
       <div class="social" style="text-align: center;">
-        <div class="contact-icons" style="display: flex; justify-content: center; gap: 10px; font-size: 65px;">
+        <div class="contact-icons" style="display: flex; justify-content: center; gap: 10px; font-size: min(65px, 12vw);">
           {% include social.liquid %}
         </div>
         <div class="contact-note" style="margin-top: 10px;">{{ site.contact_note }}</div>

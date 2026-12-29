@@ -77,6 +77,11 @@ jobs:
           valueFile: "_config.yml"
           propertyPath: "giscus.repo"
           value: ${{ github.repository }}
+      - name: Update GitHub numbers 📊
+        continue-on-error: true # the numbers saved in _data/github_cards.json are used if GitHub cannot be reached
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 bin/github_cards.py
       - name: Install and Build 🔧
         run: |
           pip3 install --upgrade jupyter

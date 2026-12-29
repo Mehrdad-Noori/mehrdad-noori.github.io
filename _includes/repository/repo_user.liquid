@@ -1,14 +1,28 @@
-<div class="repo p-2 text-center">
-  <a href="https://github.com/{{ include.username }}">
-    <img
-      class="repo-img-light w-100"
-      alt="{{ include.username }}"
-      src="https://meno-stats.vercel.app/api/?username={{ include.username }}&include_all_commits=true&theme={{ site.repo_theme_light }}&show_icons=true"
-    >
-    <img
-      class="repo-img-dark w-100"
-      alt="{{ include.username }}"
-      src="https://meno-stats.vercel.app/api/?username={{ include.username }}&include_all_commits=true&theme={{ site.repo_theme_dark }}&show_icons=true"
-    >
-  </a>
-</div>
+{% comment %} GitHub stats. The numbers come from _data/github_cards.json (see bin/github_cards.py). {% endcomment %}
+{% assign gh = site.data.github_cards %}
+
+<a class="gh-card gh-stats" href="https://github.com/{{ gh.user }}">
+  <span>
+    <span class="gh-title">{{ site.first_name }} {{ site.last_name }}'s GitHub Stats</span>
+    <span class="gh-list">
+      {% for row in gh.stats %}
+        {% include repository/icon.liquid name=row.icon %}
+        <span class="gh-label">{{ row.label }}</span>
+        <b>{{ row.value }}</b>
+      {% endfor %}
+    </span>
+  </span>
+  <svg class="gh-rank" viewBox="0 0 100 100" role="img" aria-label="Rank {{ gh.rank }}">
+    <circle cx="50" cy="50" r="44" opacity="0.2" />
+    <circle
+      cx="50"
+      cy="50"
+      r="44"
+      opacity="0.8"
+      stroke-linecap="round"
+      stroke-dasharray="{{ gh.rank_percent | times: 2.7646 | round: 1 }} 276.5"
+      transform="rotate(-90 50 50)"
+    />
+    <text x="50" y="59">{{ gh.rank }}</text>
+  </svg>
+</a>

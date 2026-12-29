@@ -1,21 +1,22 @@
-{% assign repo_url = include.repository | split: '/' %}
-{% if site.data.repositories.github_users contains repo_url.first %}
-  {% assign show_owner = false %}
-{% else %}
-  {% assign show_owner = true %}
-{% endif %}
+{% comment %} One repository card. The numbers come from _data/github_cards.json (see bin/github_cards.py). {% endcomment %}
+{% assign gh_repo = site.data.github_cards.repos[include.repository] %}
+{% assign gh_name = include.repository | split: "/" %}
 
-<div class="repo p-2 text-center">
-  <a href="https://github.com/{{ include.repository }}">
-    <img
-      class="repo-img-light w-100"
-      alt="{{ include.repository }}"
-      src="https://github-readme-stats.vercel.app/api/pin/?username={{ repo_url[0] }}&repo={{ repo_url[1] }}&theme={{ site.repo_theme_light }}&show_owner={{ show_owner }}"
-    >
-    <img
-      class="repo-img-dark w-100"
-      alt="{{ include.repository }}"
-      src="https://github-readme-stats.vercel.app/api/pin/?username={{ repo_url[0] }}&repo={{ repo_url[1] }}&theme={{ site.repo_theme_dark }}&show_owner={{ show_owner }}"
-    >
-  </a>
-</div>
+<a class="gh-card gh-repo" href="https://github.com/{{ include.repository }}">
+  <span class="gh-title">
+    {% include repository/icon.liquid name="repo" %}
+    <span>{% unless site.data.repositories.github_users contains gh_name[0] %}{{ gh_name[0] }}/{% endunless %}{{ gh_name[1] }}</span>
+  </span>
+  {% if gh_repo.description and gh_repo.description != "" %}
+    <span class="gh-about">{{ gh_repo.description | escape }}</span>
+  {% endif %}
+  {% if gh_repo %}
+    <span class="gh-numbers">
+      {% if gh_repo.language %}
+        <span><span class="gh-dot" style="background-color: {{ gh_repo.color | default: '#888' }}"></span>{{ gh_repo.language }}</span>
+      {% endif %}
+      <span title="Stars">{% include repository/icon.liquid name="star" %}{{ gh_repo.stars }}</span>
+      <span title="Forks">{% include repository/icon.liquid name="fork" %}{{ gh_repo.forks }}</span>
+    </span>
+  {% endif %}
+</a>

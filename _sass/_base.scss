@@ -488,11 +488,242 @@ footer.sticky-bottom {
   color: var(--global-text-color);
 }
 
-// Repositories
+// Repositories: GitHub cards, drawn by the site itself from _data/github_cards.json
 
-@media (min-width: 768px) {
-  .repo {
-    max-width: 50%;
+.gh-repos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 1rem;
+
+  .gh-summary + & {
+    margin-top: 2rem;
+  }
+}
+
+.gh-card {
+  display: flex;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 5px;
+  background-color: var(--global-card-bg-color);
+  color: var(--global-text-color);
+  font-size: 0.9rem;
+  line-height: 1.45;
+  text-align: left;
+  transition: border-color 0.15s;
+}
+
+a.gh-card:hover {
+  border-color: var(--global-theme-color);
+  color: var(--global-text-color);
+  text-decoration: none;
+}
+
+.gh-icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: var(--global-theme-color);
+}
+
+// the doubled class wins over the site-wide rule that colours and justifies every span
+span.gh-title.gh-title {
+  color: var(--global-theme-color);
+  font-size: 1.1rem;
+  font-weight: 500;
+  text-align: left;
+
+  span {
+    color: inherit;
+    text-align: inherit;
+  }
+}
+
+.gh-repo {
+  flex-direction: column;
+  padding: 1rem 1.25rem;
+
+  .gh-title {
+    display: flex;
+    gap: 0.6rem;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  .gh-title .gh-icon {
+    margin-top: 0.2rem;
+  }
+
+  span.gh-about {
+    margin: 0.5rem 0 0.8rem;
+    text-align: left;
+  }
+
+  .gh-numbers {
+    display: flex;
+    gap: 1.25rem;
+    margin-top: auto;
+    font-size: 0.8rem;
+  }
+
+  .gh-numbers span {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .gh-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+  }
+}
+
+.gh-stats {
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 1.1rem 1.5rem;
+
+  .gh-list {
+    display: grid;
+    grid-template-columns: 16px auto auto;
+    align-items: center;
+    gap: 0.45rem 0.7rem;
+    margin-top: 0.7rem;
+  }
+
+  .gh-list span.gh-label {
+    text-align: left;
+  }
+
+  .gh-list b {
+    margin-left: 1.2rem;
+    font-weight: 500;
+  }
+
+  .gh-rank {
+    flex: none;
+    width: 100px;
+    height: 100px;
+  }
+
+  .gh-rank circle {
+    fill: none;
+    stroke: var(--global-theme-color);
+    stroke-width: 6;
+  }
+
+  .gh-rank text {
+    fill: var(--global-text-color);
+    font-size: 26px;
+    font-weight: 700;
+    text-anchor: middle;
+  }
+}
+
+.gh-trophies {
+  --laurel: #009366;
+  --bar: #0366d6;
+  --circle: #fff;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 1rem 0;
+
+  > svg {
+    width: calc((100% - (var(--count) - 1) * 10px) / var(--count)); // all in one row
+    max-width: 140px;
+    height: auto;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 5px;
+    background-color: var(--global-card-bg-color);
+  }
+
+  text {
+    fill: var(--global-text-color);
+    font-size: 10.5px;
+    font-weight: 400;
+    text-anchor: middle;
+  }
+
+  .gh-trophy-title {
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  // the cups are drawings inside the drawing
+  svg svg {
+    fill: var(--cup);
+  }
+
+  svg svg text {
+    fill: var(--letter);
+    font-size: 6.5px;
+  }
+
+  .gh-rank-s {
+    --cup: #eac200;
+    --letter: #886000;
+  }
+
+  .gh-rank-a {
+    --cup: #b0b0b0;
+    --letter: #505050;
+  }
+
+  .gh-rank-b {
+    --cup: #a18d66;
+    --letter: #412d06;
+  }
+}
+
+html[data-theme="dark"] .gh-trophies {
+  --laurel: #178600;
+  --bar: #00aeff;
+  --circle: #f0f6fb;
+
+  .gh-rank-s {
+    --cup: #ffb86c;
+    --letter: #0d1117;
+  }
+
+  .gh-rank-a {
+    --cup: #2dde98;
+    --letter: #0d1117;
+  }
+
+  .gh-rank-b {
+    --cup: #8be9fd;
+    --letter: #0d1117;
+  }
+}
+
+@media (max-width: 768px) {
+  .gh-repos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 576px) {
+  .gh-trophies > svg {
+    width: calc((100% - 20px) / 3);
+  }
+
+  .gh-stats {
+    padding: 1rem;
+
+    .gh-list b {
+      margin-left: 0.4rem;
+    }
+
+    .gh-rank {
+      width: 76px;
+      height: 76px;
+    }
   }
 }
 
