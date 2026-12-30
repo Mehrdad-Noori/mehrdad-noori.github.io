@@ -12,6 +12,8 @@ on:
       - "**.liquid"
       - "**/*.md"
       - "**.yml"
+      - "_data/**"
+      - "bin/github_cards.py"
       - "Gemfile"
       - "Gemfile.lock"
       - "!.github/workflows/axe.yml"

@@ -1,7 +1,7 @@
 {
   "user": "Mehrdad-Noori",
-  "rank": "B",
-  "rank_percent": 44.5,
+  "rank": "A",
+  "rank_percent": 85.4,
   "stats": [
     {
       "icon": "star",
@@ -11,31 +11,45 @@
     {
       "icon": "commit",
       "label": "Total Commits",
-      "value": "351"
+      "value": "5.4k"
     },
     {
       "icon": "pull",
       "label": "Total PRs",
-      "value": "4"
+      "value": "184"
     },
     {
       "icon": "issue",
       "label": "Total Issues",
-      "value": "8"
+      "value": "140"
     },
     {
       "icon": "repo",
       "label": "Contributed to (last year)",
-      "value": "2"
+      "value": "3"
     }
   ],
   "trophies": [
+    {
+      "title": "Repositories",
+      "rank": "SSS",
+      "message": "God Repo Creator",
+      "score": "71pt",
+      "bar": 80
+    },
     {
       "title": "Stars",
       "rank": "S",
       "message": "Stargazer",
       "score": "463pt",
       "bar": 42.1
+    },
+    {
+      "title": "Commits",
+      "rank": "S",
+      "message": "Super Committer",
+      "score": "1.5kpt",
+      "bar": 41.3
     },
     {
       "title": "Followers",
@@ -45,25 +59,18 @@
       "bar": 37.6
     },
     {
+      "title": "PullRequest",
+      "rank": "AAA",
+      "message": "Ultra Puller",
+      "score": "184pt",
+      "bar": 67.2
+    },
+    {
       "title": "Experience",
       "rank": "AA",
       "message": "Experienced Dev",
       "score": "26pt",
       "bar": 64.0
-    },
-    {
-      "title": "Commits",
-      "rank": "B",
-      "message": "Middle Committer",
-      "score": "42pt",
-      "bar": 28.4
-    },
-    {
-      "title": "Repositories",
-      "rank": "B",
-      "message": "Middle Repo Creator",
-      "score": "13pt",
-      "bar": 24.0
     }
   ],
   "repos": {
