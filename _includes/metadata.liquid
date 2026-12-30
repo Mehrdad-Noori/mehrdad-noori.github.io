@@ -44,7 +44,7 @@
   <meta name="keywords" content="{% if page.keywords %}{{ page.keywords }}{% else %}{{ site.keywords }}{% endif %}">
 {% endif %}
 
-<meta name="robots" content="max-image-preview:large">
+<meta name="robots" content="{{ page.robots | default: 'max-image-preview:large' }}">
 
 {% if page.url == '/' %}
   {% include homepage_schema.liquid %}

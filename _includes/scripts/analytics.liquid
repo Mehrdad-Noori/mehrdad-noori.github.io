@@ -1,4 +1,4 @@
-{% if site.enable_google_analytics %}
+{% if site.enable_google_analytics and page.analytics != false %}
   <!-- Global site tag (gtag.js) - Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}"></script>
   <script>

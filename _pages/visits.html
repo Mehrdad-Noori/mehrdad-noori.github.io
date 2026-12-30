@@ -1,0 +1,606 @@
+---
+layout: page
+permalink: /visits/
+title: Visits
+description: Loading…
+nav: false
+sitemap: false
+robots: noindex, nofollow
+analytics: false
+---
+
+<style>
+  #visits {
+    --weak: color-mix(in srgb, var(--global-theme-color) 26%, var(--global-bg-color));
+    --land: color-mix(in srgb, var(--global-text-color) 9%, var(--global-bg-color));
+    position: relative;
+  }
+
+  #visits div,
+  #visits li,
+  #visits p {
+    text-align: left;
+  }
+
+  #visits button {
+    border: 0;
+    padding: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  #visits button:focus-visible {
+    outline: 2px solid var(--global-theme-color);
+    outline-offset: 2px;
+  }
+
+  #visits h2 {
+    margin: 0 0 1rem;
+    font-size: 1.25rem;
+    font-weight: 400;
+    text-align: left;
+  }
+
+  #visits .v-ranges {
+    display: inline-flex;
+    gap: 2px;
+    padding: 3px;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 5px;
+  }
+
+  #visits .v-ranges button {
+    padding: 0.3rem 0.9rem;
+    border-radius: 3px;
+    font-size: 0.9rem;
+    transition: background-color 0.2s;
+  }
+
+  #visits .v-ranges button[aria-pressed="true"] {
+    background: var(--global-theme-color);
+    color: var(--global-bg-color);
+  }
+
+  #visits .v-totals {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin: 1.25rem 0 1.5rem;
+  }
+
+  #visits .v-totals button {
+    padding: 0.9rem 1.25rem 1rem;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 5px;
+    background: var(--global-card-bg-color);
+    transition:
+      border-color 0.2s,
+      box-shadow 0.2s;
+  }
+
+  #visits .v-totals button:hover {
+    border-color: var(--global-theme-color);
+  }
+
+  #visits .v-totals button[aria-pressed="true"] {
+    border-color: var(--global-theme-color);
+    box-shadow: inset 0 -3px 0 var(--global-theme-color);
+  }
+
+  #visits .v-totals small {
+    display: block;
+    color: var(--global-text-color-light);
+    font-size: 0.9rem;
+  }
+
+  #visits .v-totals b {
+    display: block;
+    font-size: 2.2rem;
+    font-weight: 300;
+    line-height: 1.2;
+  }
+
+  #visits svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  #visits .v-map path,
+  #visits .v-map circle {
+    fill: var(--land);
+    stroke: var(--global-bg-color);
+    stroke-width: 0.6;
+    transition: fill 0.4s;
+  }
+
+  #visits .v-map .on {
+    fill: color-mix(in srgb, var(--global-theme-color) var(--t), var(--weak));
+    cursor: pointer;
+  }
+
+  #visits .v-map .hit {
+    stroke: var(--global-text-color);
+    stroke-width: 1.2;
+  }
+
+  #visits .v-scale {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    margin: 0.5rem 0 2.25rem;
+    color: var(--global-text-color-light);
+    font-size: 0.85rem;
+  }
+
+  #visits .v-scale i {
+    width: 140px;
+    height: 8px;
+    border-radius: 4px;
+    background: linear-gradient(to right, var(--weak), var(--global-theme-color));
+  }
+
+  #visits .v-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+
+  #visits ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  #visits li {
+    display: grid;
+    grid-template-columns: 8.5rem 1fr 3rem;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.2rem 0;
+    font-size: 0.95rem;
+  }
+
+  #visits li.hit {
+    background: var(--land);
+  }
+
+  #visits li b {
+    overflow: hidden;
+    font-weight: 400;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  #visits li i {
+    height: 8px;
+    border-radius: 0 4px 4px 0;
+    background: var(--global-theme-color);
+    transition: width 0.4s;
+  }
+
+  #visits li em {
+    font-style: normal;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+
+  #visits .v-more {
+    margin-top: 0.75rem;
+    color: var(--global-theme-color);
+    font-size: 0.95rem;
+  }
+
+  #visits .v-bars {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 200px;
+    margin: 0 1.25rem 1.75rem 2.5rem;
+    border-bottom: 1px solid var(--global-text-color-light);
+  }
+
+  #visits .v-bars hr {
+    position: absolute;
+    right: 0;
+    left: 0;
+    margin: 0;
+  }
+
+  #visits .v-bars small {
+    position: absolute;
+    color: var(--global-text-color-light);
+    font-size: 0.8rem;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  #visits .v-bars div {
+    position: relative;
+    display: flex;
+    flex: 1;
+    align-items: flex-end;
+    justify-content: center;
+    height: 100%;
+  }
+
+  #visits .v-bars i {
+    width: 100%;
+    max-width: 28px;
+    border-radius: 4px 4px 0 0;
+    background: var(--global-theme-color);
+    transition: height 0.4s;
+  }
+
+  #visits .v-bars .hit i {
+    opacity: 0.7;
+  }
+
+  #visits .v-tip {
+    position: absolute;
+    z-index: 5;
+    padding: 0.35rem 0.65rem;
+    border-radius: 4px;
+    background: var(--global-text-color);
+    color: var(--global-bg-color);
+    font-size: 0.85rem;
+    line-height: 1.35;
+    white-space: nowrap;
+    pointer-events: none;
+    transform: translate(-50%, calc(-100% - 10px));
+  }
+
+  #visits .v-tip b {
+    display: block;
+    font-weight: 500;
+  }
+
+  @media (max-width: 768px) {
+    #visits .v-columns {
+      grid-template-columns: 1fr;
+      gap: 2.25rem;
+    }
+
+    #visits .v-ranges {
+      display: flex;
+    }
+
+    #visits .v-ranges button {
+      flex: 1;
+      padding: 0.35rem 0;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    #visits .v-totals {
+      gap: 0.5rem;
+    }
+
+    #visits .v-totals button {
+      padding: 0.7rem 0.75rem 0.8rem;
+    }
+
+    #visits .v-totals b {
+      font-size: 1.6rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #visits * {
+      transition: none !important;
+    }
+  }
+</style>
+
+<div id="visits">
+  <div class="v-page" hidden>
+    <div class="v-ranges" role="group" aria-label="Period">
+      <button type="button" data-range="7">7 days</button>
+      <button type="button" data-range="30">30 days</button>
+      <button type="button" data-range="365">12 months</button>
+      <button type="button" data-range="all">All time</button>
+    </div>
+    <div class="v-totals" role="group" aria-label="What to count">
+      <button type="button" data-metric="0"><small>Visitors</small><b>0</b></button>
+      <button type="button" data-metric="1"><small>Visits</small><b>0</b></button>
+      <button type="button" data-metric="2"><small>Page views</small><b>0</b></button>
+    </div>
+    <svg class="v-map" viewBox="0 4 1000 434" role="img" aria-label="World map of the numbers by country"></svg>
+    <div class="v-scale"><small>1</small><i></i><small class="v-top"></small></div>
+    <div class="v-columns">
+      <section>
+        <h2 class="v-places"></h2>
+        <ol></ol>
+        <button type="button" class="v-more"></button>
+      </section>
+      <section>
+        <h2 class="v-when"></h2>
+        <div class="v-bars"></div>
+      </section>
+    </div>
+  </div>
+  <div class="v-tip" role="status" hidden></div>
+</div>
+
+<script>
+  (() => {
+    const root = document.getElementById("visits");
+    const $ = (s) => root.querySelector(s);
+    const status = document.querySelector(".post-description");
+    const memory = {
+      get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } },
+      set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private window */ } },
+    };
+
+    // The numbers only come with the private link: /visits/#<link>. It is kept on this device, never in the site.
+    const typed = location.hash.slice(1);
+    const link = /^[\w-]{40,120}$/.test(typed) ? typed : memory.get("visits-link");
+    addEventListener("hashchange", () => location.reload());
+    if (!link) {
+      status.textContent = "This page is private. Open it with your private link.";
+      return;
+    }
+    memory.set("visits-link", link);
+    if (typed !== link) history.replaceState(null, "", "#" + link);
+
+    const METRICS = [["visitor", "Visitors"], ["visit", "Visits"], ["page view", "Page views"]];
+    const TOP = 10;
+    // ISO country numbers used by the map shapes, with their two-letter codes
+    const CODES = "004AF008AL010AQ012DZ024AO031AZ032AR036AU040AT044BS050BD051AM056BE064BT068BO070BA072BW076BR084BZ090SB096BN100BG104MM108BI112BY116KH120CM124CA140CF144LK148TD152CL156CN158TW170CO178CG180CD188CR191HR192CU196CY203CZ204BJ208DK214DO218EC222SV226GQ231ET232ER233EE238FK242FJ246FI250FR260TF262DJ266GA268GE270GM275PS276DE288GH300GR304GL320GT324GN328GY332HT340HN348HU352IS356IN360ID364IR368IQ372IE376IL380IT384CI388JM392JP398KZ400JO404KE408KP410KR414KW417KG418LA422LB426LS428LV430LR434LY440LT442LU450MG454MW458MY466ML478MR484MX496MN498MD499ME504MA508MZ512OM516NA524NP528NL540NC548VU554NZ558NI562NE566NG578NO586PK591PA598PG600PY604PE608PH616PL620PT624GW626TL630PR634QA642RO643RU646RW682SA686SN688RS694SL703SK704VN705SI706SO710ZA716ZW724ES728SS729SD732EH740SR748SZ752SE756CH760SY762TJ764TH768TG780TT784AE788TN792TR795TM800UG804UA807MK818EG826GB834TZ840US854BF858UY860UZ862VE887YE894ZM";
+    const NAMED = { Kosovo: "XK", "N. Cyprus": "CY", Somaliland: "SO" };
+    // places too small for the map shapes are drawn as dots: longitude, latitude
+    const DOTS = { SG: [103.8, 1.35], HK: [114.2, 22.3], MO: [113.5, 22.1], BM: [-64.8, 32.3], SC: [55.5, -4.6], MT: [14.4, 35.9], BH: [50.6, 26], MU: [57.6, -20.3], MV: [73.5, 4.2], CV: [-23.6, 15.1], BB: [-59.5, 13.2], LC: [-61, 13.9], VC: [-61.2, 13.3], GD: [-61.7, 12.1], AG: [-61.8, 17.1], DM: [-61.4, 15.4], KN: [-62.8, 17.3], KY: [-81.3, 19.3], AW: [-70, 12.5], CW: [-69, 12.2], SX: [-63.1, 18], GP: [-61.6, 16.3], MQ: [-61, 14.7], RE: [55.5, -21.1], YT: [45.2, -12.8], KM: [43.3, -11.7], ST: [6.6, 0.2], AD: [1.6, 42.5], MC: [7.4, 43.7], LI: [9.6, 47.2], SM: [12.5, 43.9], GI: [-5.4, 36.1], JE: [-2.1, 49.2], GG: [-2.6, 49.5], IM: [-4.5, 54.2], FO: [-6.9, 62], AX: [20, 60.2], GU: [144.8, 13.4], MP: [145.7, 15.2], PW: [134.6, 7.5], FM: [158.2, 6.9], MH: [171.2, 7.1], KI: [173, 1.4], NR: [166.9, -0.5], TV: [179.2, -8.5], WS: [-172.1, -13.8], AS: [-170.7, -14.3], TO: [-175.2, -21.2], CK: [-159.8, -21.2], PF: [-149.5, -17.6], VI: [-64.9, 18.3], VG: [-64.6, 18.4], AI: [-63, 18.2], TC: [-71.8, 21.8], BQ: [-68.3, 12.2] };
+
+    const number = new Intl.NumberFormat("en");
+    const say = (n, metric) => `${number.format(n)} ${METRICS[metric][0]}${n === 1 ? "" : "s"}`;
+    const view = { range: "all", metric: 0, everything: false };
+    let data = null;
+
+    // ---------- map ----------
+    const project = (lon, lat) => {
+      // Natural Earth projection
+      const p = (lat * Math.PI) / 180, l = (lon * Math.PI) / 180, p2 = p * p, p4 = p2 * p2;
+      const x = l * (0.8707 - 0.131979 * p2 + p4 * (-0.013791 + p4 * (0.003971 * p2 - 0.001529 * p4)));
+      const y = p * (1.007226 + p2 * (0.015085 + p4 * (-0.044475 + 0.028874 * p2 - 0.005916 * p4)));
+      return [500 + x * 181, 251 - y * 181];
+    };
+    const make = (tag, attributes) => {
+      const e = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      for (const k in attributes) e.setAttribute(k, attributes[k]);
+      return e;
+    };
+    const drawMap = async () => {
+      const r = await fetch("https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json", { integrity: "sha384-yOCJ+8ShBm8UDqtAVtAvxTDDf4gXo5edxl/YG0FmVC5OTmqVLl7utuVGBDEeZWHf" });
+      const world = await r.json();
+      const { scale: s, translate: t } = world.transform;
+      const arcs = world.arcs.map((arc) => {
+        let x = 0, y = 0;
+        return arc.map((d) => [(x += d[0]) * s[0] + t[0], (y += d[1]) * s[1] + t[1]]);
+      });
+      // Russia and Fiji cross the 180 degree line: cut them there, so each part is drawn at its own edge of the map
+      const cut = (points, edge, inside) =>
+        points.flatMap((b, i) => {
+          const a = points.at(i - 1), out = [];
+          if (inside(a[0]) !== inside(b[0])) out.push([edge, a[1] + ((edge - a[0]) * (b[1] - a[1])) / (b[0] - a[0])]);
+          if (inside(b[0])) out.push(b);
+          return out;
+        });
+      const ring = (list) => {
+        let turn = 0;
+        const points = list
+          .flatMap((i, n) => (i < 0 ? arcs[~i].slice().reverse() : arcs[i]).slice(n ? 1 : 0))
+          .map((q, i, all) => {
+            const jump = i ? q[0] - all[i - 1][0] : 0;
+            turn += jump > 180 ? -360 : jump < -180 ? 360 : 0;
+            return [q[0] + turn, q[1]];
+          });
+        return [-360, 0, 360]
+          .map((move) => cut(cut(points.map((q) => [q[0] + move, q[1]]), 180, (x) => x <= 180), -180, (x) => x >= -180))
+          .filter((part) => part.length > 2 && part.some((q) => Math.abs(q[0] - part[0][0]) > 0.01))
+          .map((part) => "M" + part.map((q) => project(...q).map((v) => v.toFixed(1)).join(",")).join("L") + "Z")
+          .join("");
+      };
+      const codes = Object.fromEntries(CODES.match(/.{5}/g).map((c) => [c.slice(0, 3), c.slice(3)]));
+      const map = $(".v-map");
+      for (const g of world.objects.countries.geometries) {
+        const code = codes[g.id] || NAMED[g.properties.name];
+        if (code === "AQ") continue;
+        const polygons = g.type === "Polygon" ? [g.arcs] : g.arcs;
+        // the French shape includes French Guiana, which is counted separately
+        const away = (p) => code === "FR" && arcs[p[0][0] < 0 ? ~p[0][0] : p[0][0]][0][0] < -40;
+        for (const [name, part] of [[code, polygons.filter((p) => !away(p))], ["GF", polygons.filter(away)]]) {
+          if (part.length) map.append(make("path", { d: part.flat().map(ring).join(""), "data-code": name }));
+        }
+      }
+      for (const code in DOTS) {
+        const [cx, cy] = project(...DOTS[code]);
+        map.append(make("circle", { cx: cx.toFixed(1), cy: cy.toFixed(1), r: 0, "data-code": code }));
+      }
+    };
+
+    // ---------- numbers ----------
+    const countries = () =>
+      data.country
+        .filter((r) => r[2] === view.range && r[3 + view.metric] > 0)
+        .map((r) => ({ code: /^[A-Z]{2}$/.test(r[0]) ? r[0] : "", name: /^[A-Z]{2}$/.test(r[0]) ? r[1] : "Unknown", n: r[3 + view.metric] }))
+        .sort((a, b) => !a.code - !b.code || b.n - a.n || a.name.localeCompare(b.name));
+
+    const periods = () => {
+      const now = new Date(data.updated), pad = (n) => String(n).padStart(2, "0");
+      const daily = view.range === "7" || view.range === "30";
+      const known = new Map((daily ? data.day : data.month).map((r) => [r[0], r[1 + view.metric]]));
+      const out = [];
+      const add = (d, key, label, tick) => out.push({ n: known.get(key) || 0, label, tick });
+      if (daily) {
+        for (let i = Number(view.range) - 1; i >= 0; i--) {
+          const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+          const short = d.toLocaleDateString("en", view.range === "7" ? { weekday: "short" } : { month: "short", day: "numeric" });
+          add(d, `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}`, d.toLocaleDateString("en", { weekday: "short", month: "short", day: "numeric" }), view.range === "7" || i % 7 === 0 ? short : "");
+        }
+      } else {
+        const first = [...known.keys()].sort()[0] || `${now.getFullYear()}01`;
+        let months = (now.getFullYear() - Number(first.slice(0, 4))) * 12 + now.getMonth() + 1 - Number(first.slice(4)) + 1;
+        if (view.range === "365") months = Math.min(months, 12);
+        const step = Math.max(1, Math.ceil(months / 5));
+        for (let i = months - 1; i >= 0; i--) {
+          const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+          add(d, `${d.getFullYear()}${pad(d.getMonth() + 1)}`, d.toLocaleDateString("en", { month: "long", year: "numeric" }), i % step === 0 ? d.toLocaleDateString("en", { month: "short", year: "numeric" }) : "");
+        }
+      }
+      return out;
+    };
+
+    const el = (tag, text) => {
+      const e = document.createElement(tag);
+      if (text !== undefined) e.textContent = text;
+      return e;
+    };
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const count = (e, to) => {
+      const from = e.dataset.n ? Number(e.dataset.n) : 0, start = performance.now();
+      e.dataset.n = to;
+      cancelAnimationFrame(e.frame);
+      const step = (now) => {
+        const k = still ? 1 : Math.min(1, (now - start) / 600);
+        e.textContent = number.format(Math.round(from + (to - from) * (1 - (1 - k) ** 3)));
+        if (k < 1) e.frame = requestAnimationFrame(step);
+      };
+      e.frame = requestAnimationFrame(step);
+    };
+
+    const draw = () => {
+      root.querySelectorAll("[data-range]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.range === view.range));
+      const totals = (data.total.find((r) => r[0] === view.range) || [0, 0, 0, 0]).slice(1);
+      root.querySelectorAll("[data-metric]").forEach((b) => {
+        b.setAttribute("aria-pressed", Number(b.dataset.metric) === view.metric);
+        count(b.querySelector("b"), totals[b.dataset.metric]);
+      });
+
+      const list = countries(), places = list.filter((c) => c.code);
+      const top = Math.max(1, ...places.map((c) => c.n));
+      const by = new Map(places.map((c) => [c.code, c]));
+      root.querySelectorAll(".v-map [data-code]").forEach((e) => {
+        const c = by.get(e.dataset.code);
+        e.classList.toggle("on", !!c);
+        if (e.tagName === "circle") e.setAttribute("r", c ? 4 : 0);
+        if (c) e.style.setProperty("--t", `${top > 1 ? Math.round((100 * Math.log(c.n)) / Math.log(top)) : 100}%`);
+        e.tip = c ? [c.name, say(c.n, view.metric)] : null;
+      });
+      const dots = [...root.querySelectorAll(".v-map circle.on")];
+      $(".v-map").append(...dots.sort((a, b) => by.get(a.dataset.code).n - by.get(b.dataset.code).n));
+      $(".v-top").textContent = say(top, view.metric);
+      $(".v-scale").hidden = top < 2;
+
+      $(".v-places").textContent = `${places.length} ${places.length === 1 ? "country" : "countries"}`;
+      $("ol").replaceChildren(
+        ...(view.everything ? list : list.slice(0, TOP)).map((c) => {
+          const li = el("li"), bar = el("i"), name = el("b", c.name);
+          li.dataset.code = c.code;
+          name.title = c.name;
+          bar.style.width = `${Math.max(1.5, (100 * c.n) / top)}%`;
+          li.append(name, bar, el("em", number.format(c.n)));
+          return li;
+        }),
+      );
+      $(".v-more").hidden = list.length <= TOP;
+      $(".v-more").textContent = view.everything ? "Show fewer" : `Show all ${places.length}`;
+
+      const time = periods(), high = Math.max(1, ...time.map((p) => p.n));
+      const step = [1, 2, 5].flatMap((m) => [0, 1, 2, 3, 4, 5].map((z) => m * 10 ** z)).sort((a, b) => a - b).find((v) => high / v <= 4);
+      const ceiling = Math.ceil(high / step) * step;
+      $(".v-when").textContent = `${METRICS[view.metric][1]} per ${view.range === "7" || view.range === "30" ? "day" : "month"}`;
+      const lines = [];
+      for (let v = step; v <= ceiling; v += step) {
+        const line = el("hr"), label = el("small", number.format(v)), y = `${(100 * v) / ceiling}%`;
+        line.style.bottom = y;
+        label.style.cssText = `right: calc(100% + 8px); bottom: calc(${y} - 0.4rem)`;
+        lines.push(line, label);
+      }
+      $(".v-bars").replaceChildren(
+        ...lines,
+        ...time.map((p) => {
+          const column = el("div"), bar = el("i");
+          bar.style.height = `${(100 * p.n) / ceiling}%`;
+          column.append(bar);
+          if (p.tick) {
+            const tick = el("small", p.tick);
+            tick.style.cssText = "top: calc(100% + 8px); left: 50%; transform: translateX(-50%)";
+            column.append(tick);
+          }
+          column.tip = [p.label, say(p.n, view.metric)];
+          return column;
+        }),
+      );
+      hide();
+    };
+
+    // ---------- pointing at a country, a row or a bar ----------
+    const tip = $(".v-tip");
+    const hide = () => {
+      tip.hidden = true;
+      root.querySelectorAll(".hit").forEach((e) => e.classList.remove("hit"));
+    };
+    const point = (event) => {
+      const target = event.target.closest(".v-map .on, #visits li, .v-bars div");
+      hide();
+      if (!target) return;
+      const code = target.dataset.code;
+      target.classList.add("hit");
+      if (code) root.querySelectorAll(`[data-code="${code}"]`).forEach((e) => e.classList.add("hit"));
+      if (!target.tip) return;
+      const box = root.getBoundingClientRect(), bar = target.querySelector("i"), at = (bar || target).getBoundingClientRect();
+      tip.replaceChildren(el("b", target.tip[0]), target.tip[1]);
+      tip.hidden = false;
+      const half = tip.offsetWidth / 2;
+      const x = bar ? at.left + at.width / 2 : event.clientX, y = bar ? at.top : event.clientY;
+      tip.style.left = `${Math.min(box.width - half, Math.max(half, x - box.left))}px`;
+      tip.style.top = `${y - box.top}px`;
+    };
+    root.addEventListener("pointermove", point);
+    root.addEventListener("pointerdown", point);
+    root.addEventListener("pointerleave", (event) => event.pointerType !== "touch" && hide());
+    document.addEventListener("pointerdown", (event) => !root.contains(event.target) && hide());
+
+    root.addEventListener("click", (event) => {
+      const b = event.target.closest("button");
+      if (!b) return;
+      if (b.dataset.range) view.range = b.dataset.range;
+      if (b.dataset.metric) view.metric = Number(b.dataset.metric);
+      if (b.classList.contains("v-more")) view.everything = !view.everything;
+      draw();
+    });
+
+    // ---------- start: what this device saw last, then the current numbers ----------
+    const show = (fresh, late) => {
+      data = fresh;
+      const first = data.month.map((r) => r[0]).sort()[0];
+      const since = first ? new Date(Number(first.slice(0, 4)), Number(first.slice(4)) - 1, 1).toLocaleDateString("en", { month: "long", year: "numeric" }) : "";
+      const at = new Date(data.updated).toLocaleString("en", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+      status.textContent = late ? `Could not get the current numbers. These are from ${at}.` : `Counted since ${since}. New visits can take a day to show up here.`;
+      $(".v-page").hidden = false;
+      draw();
+    };
+    (async () => {
+      const saved = memory.get("visits-data");
+      const map = drawMap().catch(() => { $(".v-map").remove(); $(".v-scale").remove(); });
+      const current = fetch(`https://script.google.com/macros/s/${link}/exec`).then((r) => r.json());
+      current.catch(() => {});
+      await map;
+      if (saved) show(JSON.parse(saved));
+      try {
+        const fresh = await current;
+        if (!fresh.total) throw new Error("no numbers");
+        memory.set("visits-data", JSON.stringify(fresh));
+        show(fresh);
+      } catch (e) {
+        if (saved) show(JSON.parse(saved), true);
+        else status.textContent = "Could not get the numbers. Check your private link, or reload the page to try again.";
+      }
+    })();
+  })();
+</script>
