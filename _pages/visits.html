@@ -64,6 +64,55 @@ analytics: false
     color: var(--global-bg-color);
   }
 
+  #visits .v-pick {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  #visits .v-day {
+    display: flex;
+    align-items: stretch;
+    padding: 3px;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 5px;
+  }
+
+  #visits .v-day span {
+    align-self: center;
+    min-width: 9.5rem;
+    font-size: 0.9rem;
+    text-align: center;
+  }
+
+  #visits .v-day button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    border-radius: 3px;
+    transition: background-color 0.2s;
+  }
+
+  #visits .v-day button:hover {
+    background: var(--land);
+  }
+
+  #visits .v-day button:disabled {
+    background: none;
+    opacity: 0.3;
+    cursor: default;
+  }
+
+  #visits .v-day svg {
+    width: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
   #visits .v-totals {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -241,6 +290,27 @@ analytics: false
     opacity: 0.7;
   }
 
+  #visits.v-daily .v-bars div {
+    cursor: pointer;
+  }
+
+  #visits.v-daily .v-bars i {
+    background: var(--weak);
+  }
+
+  #visits.v-daily .v-bars .hit i {
+    background: color-mix(in srgb, var(--global-theme-color) 55%, var(--global-bg-color));
+    opacity: 1;
+  }
+
+  #visits.v-daily .v-bars .now {
+    background: color-mix(in srgb, var(--global-theme-color) 12%, transparent);
+  }
+
+  #visits.v-daily .v-bars .now i {
+    background: var(--global-theme-color);
+  }
+
   #visits .v-tip {
     position: absolute;
     z-index: 5;
@@ -266,12 +336,31 @@ analytics: false
       gap: 2.25rem;
     }
 
-    #visits .v-ranges {
+    #visits.v-daily .v-columns section:last-child {
+      order: -1;
+    }
+
+    #visits.v-daily ol {
+      min-height: 9rem;
+    }
+
+    #visits .v-ranges,
+    #visits .v-day {
       display: flex;
+      flex: 1 1 100%;
+    }
+
+    #visits .v-day span {
+      flex: 1;
+    }
+
+    #visits .v-day button {
+      width: 3rem;
+      height: 2.1rem;
     }
 
     #visits .v-ranges button {
-      flex: 1;
+      flex: auto;
       padding: 0.35rem 0;
       text-align: center;
       white-space: nowrap;
@@ -299,11 +388,19 @@ analytics: false
 
 <div id="visits">
   <div class="v-page" hidden>
-    <div class="v-ranges" role="group" aria-label="Period">
-      <button type="button" data-range="7">7 days</button>
-      <button type="button" data-range="30">30 days</button>
-      <button type="button" data-range="365">12 months</button>
-      <button type="button" data-range="all">All time</button>
+    <div class="v-pick">
+      <div class="v-ranges" role="group" aria-label="Period">
+        <button type="button" data-range="day">Daily</button>
+        <button type="button" data-range="7">7 days</button>
+        <button type="button" data-range="30">30 days</button>
+        <button type="button" data-range="365">12 months</button>
+        <button type="button" data-range="all">All time</button>
+      </div>
+      <div class="v-day" role="group" aria-label="Day" hidden>
+        <button type="button" data-step="1" aria-label="Day before"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg></button>
+        <span aria-live="polite"></span>
+        <button type="button" data-step="-1" aria-label="Day after"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" /></svg></button>
+      </div>
     </div>
     <div class="v-totals" role="group" aria-label="What to count">
       <button type="button" data-metric="0"><small>Visitors</small><b>0</b></button>
@@ -358,7 +455,7 @@ analytics: false
 
     const number = new Intl.NumberFormat("en");
     const say = (n, metric) => `${number.format(n)} ${METRICS[metric][0]}${n === 1 ? "" : "s"}`;
-    const view = { range: "all", metric: 0, everything: false };
+    const view = { range: "all", ago: 0, metric: 0, everything: false };
     let data = null;
 
     // ---------- map ----------
@@ -424,32 +521,53 @@ analytics: false
     };
 
     // ---------- numbers ----------
-    const countries = () =>
-      data.country
-        .filter((r) => r[2] === view.range && r[3 + view.metric] > 0)
-        .map((r) => ({ code: /^[A-Z]{2}$/.test(r[0]) ? r[0] : "", name: /^[A-Z]{2}$/.test(r[0]) ? r[1] : "Unknown", n: r[3 + view.metric] }))
-        .sort((a, b) => !a.code - !b.code || b.n - a.n || a.name.localeCompare(b.name));
+    // days are written like 20261230 and follow the time zone of the numbers, not of this device
+    const dateOf = (key) => new Date(Number(key.slice(0, 4)), Number(key.slice(4, 6)) - 1, Number(key.slice(6)));
+    const keyOf = (d) => String(d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate());
+    const dayAt = (ago) => {
+      const d = dateOf(data.today);
+      d.setDate(d.getDate() - ago);
+      return d;
+    };
+    const oldest = () => Math.round((dayAt(0) - dateOf(data.day.map((r) => r[0]).sort()[0] || data.today)) / 864e5);
+    const dayName = (ago) => {
+      const d = dayAt(ago), year = d.getFullYear() === dayAt(0).getFullYear() ? undefined : "numeric";
+      return `${["Today", "Yesterday"][ago] || d.toLocaleDateString("en", { weekday: "short" })}, ${d.toLocaleDateString("en", { month: "short", day: "numeric", year })}`;
+    };
 
+    const countries = () => {
+      const names = new Map(data.country.map((r) => [r[0], r[1]])), day = keyOf(dayAt(view.ago));
+      const rows =
+        view.range === "day"
+          ? data.dayCountry.filter((r) => r[0] === day).map((r) => [r[1], r[2 + view.metric]])
+          : data.country.filter((r) => r[2] === view.range).map((r) => [r[0], r[3 + view.metric]]);
+      return rows
+        .filter((r) => r[1] > 0)
+        .map(([code, n]) => (/^[A-Z]{2}$/.test(code) ? { code, name: names.get(code) || code, n } : { code: "", name: "Unknown", n }))
+        .sort((a, b) => !a.code - !b.code || b.n - a.n || a.name.localeCompare(b.name));
+    };
+
+    const perMonth = () => view.range === "365" || view.range === "all";
     const periods = () => {
-      const now = new Date(data.updated), pad = (n) => String(n).padStart(2, "0");
-      const daily = view.range === "7" || view.range === "30";
-      const known = new Map((daily ? data.day : data.month).map((r) => [r[0], r[1 + view.metric]]));
+      const known = new Map((perMonth() ? data.month : data.day).map((r) => [r[0], r[1 + view.metric]]));
       const out = [];
-      const add = (d, key, label, tick) => out.push({ n: known.get(key) || 0, label, tick });
-      if (daily) {
-        for (let i = Number(view.range) - 1; i >= 0; i--) {
-          const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
-          const short = d.toLocaleDateString("en", view.range === "7" ? { weekday: "short" } : { month: "short", day: "numeric" });
-          add(d, `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}`, d.toLocaleDateString("en", { weekday: "short", month: "short", day: "numeric" }), view.range === "7" || i % 7 === 0 ? short : "");
+      if (!perMonth()) {
+        // "Daily" shows the 30 days around the chosen one
+        const days = view.range === "7" ? 7 : 30, start = view.range === "day" ? days * Math.floor(view.ago / days) : 0;
+        for (let i = days - 1; i >= 0; i--) {
+          const d = dayAt(start + i);
+          const short = d.toLocaleDateString("en", days === 7 ? { weekday: "short" } : { month: "short", day: "numeric" });
+          out.push({ n: known.get(keyOf(d)) || 0, ago: start + i, label: d.toLocaleDateString("en", { weekday: "short", month: "short", day: "numeric" }), tick: days === 7 || i % 7 === 0 ? short : "" });
         }
       } else {
+        const now = dayAt(0);
         const first = [...known.keys()].sort()[0] || `${now.getFullYear()}01`;
         let months = (now.getFullYear() - Number(first.slice(0, 4))) * 12 + now.getMonth() + 1 - Number(first.slice(4)) + 1;
         if (view.range === "365") months = Math.min(months, 12);
         const step = Math.max(1, Math.ceil(months / 5));
         for (let i = months - 1; i >= 0; i--) {
           const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
-          add(d, `${d.getFullYear()}${pad(d.getMonth() + 1)}`, d.toLocaleDateString("en", { month: "long", year: "numeric" }), i % step === 0 ? d.toLocaleDateString("en", { month: "short", year: "numeric" }) : "");
+          out.push({ n: known.get(keyOf(d).slice(0, 6)) || 0, label: d.toLocaleDateString("en", { month: "long", year: "numeric" }), tick: i % step === 0 ? d.toLocaleDateString("en", { month: "short", year: "numeric" }) : "" });
         }
       }
       return out;
@@ -475,10 +593,16 @@ analytics: false
 
     const draw = () => {
       root.querySelectorAll("[data-range]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.range === view.range));
-      const totals = (data.total.find((r) => r[0] === view.range) || [0, 0, 0, 0]).slice(1);
+      const daily = view.range === "day", yet = daily && view.ago === 0;
+      root.classList.toggle("v-daily", daily);
+      $(".v-day").hidden = !daily;
+      $(".v-day span").textContent = dayName(view.ago);
+      $("[data-step='1']").disabled = view.ago >= oldest();
+      $("[data-step='-1']").disabled = view.ago === 0;
+      const totals = daily ? data.day.find((r) => r[0] === keyOf(dayAt(view.ago))) : data.total.find((r) => r[0] === view.range);
       root.querySelectorAll("[data-metric]").forEach((b) => {
         b.setAttribute("aria-pressed", Number(b.dataset.metric) === view.metric);
-        count(b.querySelector("b"), totals[b.dataset.metric]);
+        count(b.querySelector("b"), totals ? totals[1 + Number(b.dataset.metric)] : 0);
       });
 
       const list = countries(), places = list.filter((c) => c.code);
@@ -494,9 +618,9 @@ analytics: false
       const dots = [...root.querySelectorAll(".v-map circle.on")];
       $(".v-map").append(...dots.sort((a, b) => by.get(a.dataset.code).n - by.get(b.dataset.code).n));
       $(".v-top").textContent = say(top, view.metric);
-      $(".v-scale").hidden = top < 2;
+      $(".v-scale").style.visibility = top < 2 ? "hidden" : "";
 
-      $(".v-places").textContent = `${places.length} ${places.length === 1 ? "country" : "countries"}`;
+      $(".v-places").textContent = list.length ? `${places.length} ${places.length === 1 ? "country" : "countries"}` : `No ${METRICS[view.metric][1].toLowerCase()}${yet ? " yet" : ""}`;
       $("ol").replaceChildren(
         ...(view.everything ? list : list.slice(0, TOP)).map((c) => {
           const li = el("li"), bar = el("i"), name = el("b", c.name);
@@ -513,7 +637,7 @@ analytics: false
       const time = periods(), high = Math.max(1, ...time.map((p) => p.n));
       const step = [1, 2, 5].flatMap((m) => [0, 1, 2, 3, 4, 5].map((z) => m * 10 ** z)).sort((a, b) => a - b).find((v) => high / v <= 4);
       const ceiling = Math.ceil(high / step) * step;
-      $(".v-when").textContent = `${METRICS[view.metric][1]} per ${view.range === "7" || view.range === "30" ? "day" : "month"}`;
+      $(".v-when").textContent = `${METRICS[view.metric][1]} per ${perMonth() ? "month" : "day"}`;
       const lines = [];
       for (let v = step; v <= ceiling; v += step) {
         const line = el("hr"), label = el("small", number.format(v)), y = `${(100 * v) / ceiling}%`;
@@ -533,6 +657,8 @@ analytics: false
             column.append(tick);
           }
           column.tip = [p.label, say(p.n, view.metric)];
+          column.ago = p.ago;
+          column.classList.toggle("now", daily && p.ago === view.ago);
           return column;
         }),
       );
@@ -567,9 +693,11 @@ analytics: false
     document.addEventListener("pointerdown", (event) => !root.contains(event.target) && hide());
 
     root.addEventListener("click", (event) => {
-      const b = event.target.closest("button");
+      const b = event.target.closest(view.range === "day" ? "button, .v-bars div" : "button");
       if (!b) return;
-      if (b.dataset.range) view.range = b.dataset.range;
+      if (b.dataset.range) Object.assign(view, { range: b.dataset.range, ago: 0 });
+      if (b.dataset.step) view.ago += Number(b.dataset.step);
+      if (b.ago !== undefined) view.ago = Math.min(b.ago, oldest());
       if (b.dataset.metric) view.metric = Number(b.dataset.metric);
       if (b.classList.contains("v-more")) view.everything = !view.everything;
       draw();
@@ -586,19 +714,21 @@ analytics: false
       draw();
     };
     (async () => {
-      const saved = memory.get("visits-data");
-      const map = drawMap().catch(() => { $(".v-map").remove(); $(".v-scale").remove(); });
+      let saved = null;
+      try { saved = JSON.parse(memory.get("visits-data")); } catch (e) { /* start without it */ }
+      if (saved && !saved.today) saved = null; // kept before single days were added
+      const map = drawMap().catch(() => [$(".v-map"), $(".v-scale")].forEach((e) => e.setAttribute("hidden", "")));
       const current = fetch(`https://script.google.com/macros/s/${link}/exec`).then((r) => r.json());
       current.catch(() => {});
       await map;
-      if (saved) show(JSON.parse(saved));
+      if (saved) show(saved);
       try {
         const fresh = await current;
-        if (!fresh.total) throw new Error("no numbers");
+        if (!fresh.today) throw new Error("no numbers");
         memory.set("visits-data", JSON.stringify(fresh));
         show(fresh);
       } catch (e) {
-        if (saved) show(JSON.parse(saved), true);
+        if (saved) show(saved, true);
         else status.textContent = "Could not get the numbers. Check your private link, or reload the page to try again.";
       }
     })();
