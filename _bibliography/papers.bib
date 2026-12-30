@@ -1,5 +1,18 @@
 ---
 ---
+@article{noori2026codeworld3d,
+  title     = {CodeWorld3D: Code as Generalizable Policy via Explicit 3D World Modeling and Imagination},
+  author    = {Noori, Mehrdad and Hosseini, Sam and Dastmalchi, Hamidreza and Wu, Guile and Chen, Xingxin and Xie, Tianhao and Bai, Dongfeng and Zhang, Yingxue},
+  journal   = {Preprint},
+  year      = {2026},
+  abstract  = {Code as policy is emerging as a solution for robotic tasks: a coding agent writes a program during development, and the program then runs frozen. Such programs already solve the benchmarks they are developed on almost perfectly, yet they generalize poorly when the camera, lighting, object layout or instruction changes. We argue that the problem lies not in the code itself but in how it is developed: without restrictions, a coding agent stops at the first solution that works on the scenes it has seen, and that solution silently encodes their assumptions. To address it, we introduce CodeWorld3D, a high-level framework that we specify in advance and within which the agent writes the low-level code. It comprises perception and grounding, which builds an explicit 3D scene; a 3D code policy, whose per-task programs and shared skill library act on this scene; and, most importantly, code-based explicit 3D world modeling. The world model enables 3D imagination: the program imagines each candidate action in a 3D copy of the scene, rules out those that would fail, ranks the rest, and verifies the outcome against new depth observations. The agent writes this code offline in two stages, first mastering the clean tasks and then revising its own code for generalization. With no demonstrations, no human-annotated data and no test-time agent calls, CodeWorld3D achieves success rates of 98.4\% on LIBERO and 95.6\% on clean RoboTwin 2.0, and sets a new zero-shot state of the art: 90.8\% on LIBERO-Plus, 72.0\% on LIBERO-PRO and 86.6\% on randomized RoboTwin 2.0 scenes.},
+  preview   = {codeworld3d.jpg},
+  selected  = {true},
+  url_name  = {PDF},
+  url_link  = {https://codeworld3d.github.io/CodeWorld3D.pdf},
+  website   = {https://codeworld3d.github.io/},
+}
+
 @inproceedings{noori2025hist,
   title     = {Histopath-C: Towards Realistic Domain Shifts for Histopathology Vision-Language Adaptation},
   author    = {Mehrdad Noori* and Gustavo Hakim* and David Osowiechi* and Shakeri, Fereshteh and Bahri, Ali and Yazdanpanah, Moslem and Dastani, Sahar and Ayed, Ismail Ben and Desrosiers, Christian},

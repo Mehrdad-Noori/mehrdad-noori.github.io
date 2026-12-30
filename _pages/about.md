@@ -26,5 +26,5 @@ I recently completed my PhD in ILLS/LIVIA at [ÉTS Montreal](https://www.etsmtl.
 I also serve as a reviewer for AI conferences such as CVPR and NeurIPS. Previously, I worked as a Machine Learning Researcher at [Zebra Technologies](https://www.zebra.com/us/en.html) for nearly four years and as a Machine Learning Engineer at [Sensifai](https://sensifai.com/). I was also a Research Intern at [Avitia](https://www.avitia.bio/) (previously known as Imagia Cybernetics), working under the supervision of Dr. [Mohammad Havaei](https://scholar.google.ca/citations?user=LAoMyyoAAAAJ&hl=en) on self-supervised learning.
 
 
-**My interests:** Generative AI, Agentic Systems, Coding LLMs, Vision–Language Models, Diffusion Models, Multimodal Foundation Models, and 2D/3D Computer Vision.
+**My interests:** Generative AI, Agentic Systems, Coding LLMs, Vision–Language Models, World Action Models, Diffusion Models, Multimodal Foundation Models, and 2D/3D Computer Vision.
 

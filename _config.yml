@@ -8,7 +8,7 @@ middle_name:
 last_name: Noori
 email: me.noori.1994@gmail.com
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  Mehrdad Noori is an AI researcher with a PhD from ÉTS Montreal, working on generative AI, vision-language models, agentic systems, and 2D/3D computer vision.
+  Mehrdad Noori is an AI researcher with a PhD from ÉTS Montreal, working on generative AI, vision-language models, world action models, agentic systems, and 2D/3D computer vision.
 footer_text:
 keywords: Mehrdad Noori, deep learning, computer vision, machine learning, vision language models # add your own keywords or leave empty
 lang: en, fr # the language of your site (for example: en, fr, cn, ru, etc.)
